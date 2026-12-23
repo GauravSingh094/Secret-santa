@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Create your Secret Santa</title>
+<meta name="theme-color" content="#0a1230">
+<link rel="icon" href="img/icon.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="room">
+<div class="lights" aria-hidden="true"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<header class="bar">
+  <a class="logo" href="index.html">Secret Santa</a>
+  <button id="music" class="ghost" aria-pressed="false" aria-label="Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
+</header>
+
+<main class="wrap">
+  <p id="preview" class="note" hidden><b>Preview mode.</b> Links open only in this browser until Supabase is connected in <code>js/config.js</code>.</p>
+
+  <form id="form" class="glass" novalidate>
+    <h1>Who’s in?</h1>
+    <p id="warn" class="note" hidden>Drawing again gives everyone a new name and a new link. The links you already sent will stop working.</p>
+    <label>Group name <input id="gname" maxlength="60" placeholder="The Sharma family" autocomplete="off"></label>
+    <div class="two">
+      <label>Gift budget <input id="budget" maxlength="40" placeholder="₹1,000" autocomplete="off"></label>
+      <label>Exchange date <input id="date" type="date"></label>
+    </div>
+    <label for="person">Add people, one at a time</label>
+    <div class="add"><input id="person" maxlength="40" placeholder="Name" autocomplete="off" enterkeyhint="done"><button type="button" id="add" class="btn green">Add</button></div>
+    <ul id="tags" aria-label="People in the draw"></ul>
+    <p id="count" class="dim" aria-live="polite"></p>
+    <p id="error" class="error" role="alert"></p>
+    <button class="btn big" id="draw"><svg class="bell" viewBox="0 0 24 24" aria-hidden="true"><use href="#bell"/></svg>Draw names</button>
+    <button type="button" class="link" id="cancel" hidden>Keep the current draw</button>
+  </form>
+
+  <section id="result" class="glass" hidden>
+    <h1 tabindex="-1">Names are drawn</h1>
+    <p id="summary"></p>
+    <p class="dim">Send each person their own link. Opening one shows you their secret, so leave that to them.</p>
+    <ul id="links"></ul>
+    <p class="dim">The group is locked. To add or remove someone, you have to draw again.</p>
+    <div class="row"><button class="link" id="redraw">Change names and redraw</button><button class="link" id="fresh">Start another group</button></div>
+    <div id="sure" class="note" hidden><p>This page forgets these links once you start another group. Have you sent them all?</p><button class="btn green" id="yes">Yes, start another</button> <button class="link" id="no">Not yet</button></div>
+  </section>
+</main>
+
+<div id="drawing" hidden role="status"><p>Shaking the sack…</p><div id="swirl" aria-hidden="true"></div><img id="sack" src="img/sack.webp" alt="" width="640" height="640"></div>
+
+<svg hidden><symbol id="bell" viewBox="0 0 24 24"><path d="M12 2a2 2 0 0 0-2 2v.4A7 7 0 0 0 5 11v5l-2 3h18l-2-3v-5a7 7 0 0 0-5-6.600V4a2 2 0 0 0-2-2zM9.500 20a2.500 2.500 0 0 0 5 0z"/></symbol></svg>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/confetti.browser.js"></script>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/store.js"></script>
+<script src="js/create.js"></script>
+</body>
+</html>
