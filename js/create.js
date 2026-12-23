@@ -90,7 +90,6 @@ function showLinks() {
     wa.href = 'https://wa.me/?text=' + encodeURIComponent(`Hi ${name}! Your Secret Santa name for ${saved.name} is wrapped and waiting. Only open it yourself: ${link}`);
     wa.target = '_blank'; wa.rel = 'noopener';
     li.append(el('b', '', name), copy, wa);
-    if (PREVIEW) { const go = el('a', 'link', 'Open'); go.href = 'reveal.html#' + token; go.setAttribute('aria-label', `Open ${name}’s gift`); li.append(go); }
     return li;
   }));
 }
